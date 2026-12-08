@@ -11,7 +11,7 @@ export function evaluateMath(expression: string, scope: Record<string, number>):
   try {
     const args = [...names, ...MATH_NAMES, "pi", "e"];
     const values = [...names.map((n) => scope[n] ?? 0), ...MATH_NAMES.map((n) => Math[n]), Math.PI, Math.E];
-    const fn = new Function(...args, `"use strict"; return (${js});`) as (...v: number[]) => unknown;
+    const fn = new Function(...args, `"use strict"; return (${js});`) as (...v: unknown[]) => unknown;
     const value = Number(fn(...values));
     return Number.isFinite(value) ? value : null;
   } catch {

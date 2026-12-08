@@ -16,7 +16,7 @@ function fromBase64Url(code: string): Uint8Array {
 export async function encodeCircuit(data: CircuitFile): Promise<string> {
   const bytes = new TextEncoder().encode(JSON.stringify(data));
   if (typeof CompressionStream !== "undefined") {
-    const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
+    const stream = new Blob([Uint8Array.from(bytes).buffer]).stream().pipeThrough(new CompressionStream("gzip"));
     const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
     return "gz." + base64Url(compressed);
   }
@@ -29,7 +29,7 @@ export async function decodeCircuit(code: string): Promise<CircuitFile> {
   let content: Uint8Array = bytes;
   if (mode === "gz") {
     if (typeof DecompressionStream === "undefined") throw new Error("This browser cannot decompress that circuit link.");
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const stream = new Blob([Uint8Array.from(bytes).buffer]).stream().pipeThrough(new DecompressionStream("gzip"));
     content = new Uint8Array(await new Response(stream).arrayBuffer());
   }
   const data = JSON.parse(new TextDecoder().decode(content)) as CircuitFile;

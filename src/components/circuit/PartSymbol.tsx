@@ -90,7 +90,7 @@ function TwoTerminal({ part, ieee, current, volt, angle, phase, showDots }: Prop
           : k === "triangle" ? `M ${c - 11} 6 l 7 -12 l 8 12 l 7 -12`
             : k === "sawtooth" ? `M ${c - 11} 6 l 17 -12 v 12 l 10 -12`
               : `M ${c - 10} 0 q 5 -10 10 0 t 10 0`;
-        const inner = k === "vdc" || k === "battery" || k === "rail" ? <><text x={c - 11} y={4} className="part-label" fontSize={13}>+</text><text x={c + 4} y={4} className="part-label" fontSize={13}>−</text></>
+        const inner = k === "vdc" || k === "rail" ? <><text x={c - 11} y={4} className="part-label" fontSize={13}>+</text><text x={c + 4} y={4} className="part-label" fontSize={13}>−</text></>
           : k === "solar" ? <><circle cx={c} r={6} className="part-stroke" /><path d={`M ${c} -13 v -4 M ${c} 13 v 4 M ${c - 13} 0 h -4 M ${c + 13} 0 h 4`} className="part-stroke" /></>
             : k === "idc" || k === "ifunc" || k === "constantcurrent" || k === "chargepump" ? <path d={`M ${c + 9} 0 h -18 m 6 -5 l -6 5 l 6 5`} className="part-stroke" />
               : k === "motor" ? <g transform={`translate(${c} 0) rotate(${angle})`}><line x1={0} y1={0} x2={0} y2={-13} className="part-stroke" strokeWidth={3} /><circle r={2.5} className="part-fill" /></g>
