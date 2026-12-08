@@ -21,7 +21,8 @@ export type Kind =
   | "igbt" | "darlington" | "ujt" | "scr" | "triac" | "diac" | "customswitch"
   | "comparator" | "regulator" | "adc" | "dac" | "pll" | "dip7400" | "dip4000"
   | "bus" | "halfadder" | "fulladder" | "mux" | "demux" | "decoder" | "jkflipflop" | "counter" | "shiftregister" | "motor3"
-  | "transformer" | "tappedtransformer" | "customtransformer" | "optocoupler" | "ldr" | "triode" | "pentode" | "ringmod" | "samplehold" | "monostable" | "sequencer" | "recorder" | "audioout" | "frame";
+  | "transformer" | "tappedtransformer" | "customtransformer" | "optocoupler" | "ldr" | "triode" | "pentode" | "ringmod" | "samplehold" | "monostable" | "sequencer" | "recorder" | "audioout" | "frame"
+  | "customsubcircuit" | "jssubcircuit";
 
 export type Quantity =
   | "resistance" | "capacitance" | "inductance" | "current" | "voltage" | "charge"
@@ -41,6 +42,7 @@ export interface Part {
   group?: string;
   expr?: string;
   text?: string;
+  circuit?: { parts: Part[]; wires: Wire[] };
 }
 
 export interface PinRef { part: string; pin: number }
@@ -59,7 +61,7 @@ export interface SensorLink {
 }
 
 export interface PropDef { key: string; label: string; unit: string; q: Quantity; def: number }
-export type Category = "Sources" | "Sensors" | "Linear" | "Nonlinear" | "Regulation" | "Diodes & Displays" | "Transistors" | "Switches" | "Oscillators" | "ICs" | "Digital" | "Meters" | "Outputs" | "Other";
+export type Category = "Sources" | "Sensors" | "Linear" | "Nonlinear" | "Regulation" | "Diodes & Displays" | "Transistors" | "Switches" | "Oscillators" | "ICs" | "Digital" | "Meters" | "Outputs" | "Other" | "Subcircuits";
 export interface KindDef {
   name: string;
   props: PropDef[];
@@ -253,6 +255,8 @@ export const KINDS: Record<Kind, KindDef> = {
   recorder: D("Data Recorder", "Other", [], { advanced: true }),
   audioout: D("Audio Output", "Outputs", [P("f", "Sound frequency", "frequency", 110)], { advanced: true }),
   frame: D("Box / Frame Annotation", "Other", [], { advanced: true }),
+  customsubcircuit: D("Custom Subcircuit", "Subcircuits", [], { advanced: true, chip: true }),
+  jssubcircuit: D("JavaScript Subcircuit", "Subcircuits", [], { advanced: true, chip: true }),
 };
 
 export const ALL_KINDS = Object.keys(KINDS) as Kind[];
@@ -282,7 +286,7 @@ const CHIP_PIN_COUNTS: Partial<Record<Kind, number>> = {
   igbt: 3, darlington: 3, ujt: 3, scr: 3, customswitch: 4,
   comparator: 5, regulator: 3, adc: 4, dac: 4, pll: 4, dip7400: 14, dip4000: 14,
   bus: 9, halfadder: 4, fulladder: 5, mux: 5, demux: 5, decoder: 6, jkflipflop: 5, counter: 4, shiftregister: 5, motor3: 4,
-  transformer: 4, tappedtransformer: 5, customtransformer: 6, optocoupler: 4,
+  transformer: 4, tappedtransformer: 5, customtransformer: 6, optocoupler: 4, customsubcircuit: 4, jssubcircuit: 4,
   triode: 3, pentode: 5, ringmod: 4, samplehold: 4, monostable: 3, sequencer: 5,
 };
 
@@ -327,6 +331,7 @@ export function makePart(kind: Kind, at: Pt, wavelength: number): Part {
   if (kind === "ifunc") part.expr = "0.035";
   if (kind === "label") part.text = "Label";
   if (kind === "frame") part.text = "Annotation";
+  if (kind === "jssubcircuit") part.expr = "(A, B) => ({ Y1: A && B, Y2: A || B })";
   if (KINDS[kind].chip || pins(part).length < 2) part.b = { ...at };
   return part;
 }

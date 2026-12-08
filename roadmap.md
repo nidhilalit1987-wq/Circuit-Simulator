@@ -5,4 +5,7 @@
 - [ ] Add switch families, mechanical grouping and oscillator linking rules.
 - [ ] Add function sources with safe pole skipping and expanded equivalent circuit models.
 - [ ] Add oscilloscope probes, traces, RMS/FFT/integral/derivative/mean/peak-to-peak/formulas and live readouts.
+- [ ] Add recursive inside-part learning with a circuit:// path bar and live internal views.
+- [ ] Add Advanced subcircuits, custom packaging and local JavaScript pin logic.
+- [ ] Add immediate crash-safe persistence and server-free .cirl import/export, preview image and native sharing.
 - [ ] Test defaults, linking rules, source functions and scope maths; verify the touch UI.

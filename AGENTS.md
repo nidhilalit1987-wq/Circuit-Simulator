@@ -31,6 +31,6 @@ use the editor.
 
 ## Project rules
 - CircuitLand is 100% client-side: no backend, accounts or server functions; circuits and settings persist in localStorage. Why: offline, free, Play Store (TWA/Capacitor) target.
-- Simulation lives in src/lib/circuit (model.ts parts/defaults, solver.ts MNA with backward-Euler C/L and piecewise-linear diodes, values.ts parsing/validation). UI in src/components/circuit. Why: keep the solver pure and testable.
+- Simulation lives in src/lib/circuit (model.ts parts/defaults, solver.ts MNA with backward-Euler C/L and piecewise-linear diodes, values.ts parsing/validation). UI in src/components/circuit; sensor hardware, scope transforms, expression evaluation and .cirl sharing stay in separate client-only library modules. Why: keep the solver pure and testable while isolating browser APIs.
 - Wires join pins by reference; coincident pins also merge into one node (magnetic snap). Why: dragging parts keeps wires attached.
 - Service worker is registered only via src/lib/pwa.ts (vite-plugin-pwa generateSW, guarded off in dev/preview). Why: preview safety.

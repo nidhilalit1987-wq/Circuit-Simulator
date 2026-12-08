@@ -1,7 +1,7 @@
 import type { Kind } from "./model";
 import type { Fault } from "./solver";
 
-export const PART_INFO: Record<Kind, { what: string; tip: string; inside?: string }> = {
+export const PART_INFO: Partial<Record<Kind, { what: string; tip: string; inside?: string }>> = {
   resistor: { what: "A resistor limits current. Ohm's law: V = I × R. It turns electrical energy into heat (P = I²R).", tip: "Realistic parts here are rated 0.5 W. Use a bigger resistance to reduce heat." },
   capacitor: { what: "A capacitor stores charge between two plates. Current flows only while its voltage changes: I = C·dV/dt.", tip: "In DC it charges up, then blocks current. Rated up to 50 V in Realistic mode." },
   pcap: { what: "A polarized (electrolytic) capacitor packs lots of capacitance in a small can, but it has a + and a − lead.", tip: "Never reverse it and never exceed its rated voltage, or it bursts." },

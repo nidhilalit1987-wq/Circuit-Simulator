@@ -158,6 +158,8 @@
 .wire-line { fill: none; stroke: var(--wire); stroke-width: 2.5; stroke-linejoin: round; }
 .current-dots { stroke: var(--current); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.1 14; }
 .bulb-glow { fill: var(--warn); filter: blur(6px); }
+.stimulus-line { stroke: var(--primary); stroke-width: 2; stroke-dasharray: 6 6; opacity: 0.85; }
+.gang-line { stroke: var(--muted-foreground); stroke-width: 2; stroke-dasharray: 3 5; opacity: 0.8; }
 
 @layer base {
   * {

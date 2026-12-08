@@ -73,7 +73,7 @@ export function ValueControl({ def, value, onChange }: { def: PropDef; value: nu
   const sign = value < 0 ? -1 : 1;
 
   const commit = () => {
-    const v = parseValue(text);
+    const v = parseValue(def.q === "temperature" ? text.replace(/K\s*$/, "") : text);
     const e = v === null ? "Please type a number, e.g. 4.7k or 2.2e-6." : validate(def.q, v);
     if (e || v === null) { setErr(e); return; }
     onChange(v); setTyping(false);
@@ -129,6 +129,9 @@ export function ValueControl({ def, value, onChange }: { def: PropDef; value: nu
         </div>
       )}
       {def.q === "charge" && <p className="font-mono text-xs text-muted-foreground">= {(value / 3600).toFixed(2)} Ah</p>}
+      {def.q === "temperature" && <p className="font-mono text-xs text-muted-foreground">= {(value - 273.15).toFixed(2)} °C</p>}
+      {def.q === "irradiance" && <p className="font-mono text-xs text-muted-foreground">= {(value * 683).toFixed(2)} lux (photopic estimate)</p>}
+      {def.q === "angular" && <p className="font-mono text-xs text-muted-foreground">= {(value * 180 / Math.PI).toFixed(2)} °/s</p>}
       {note && <p className="rounded bg-muted px-2 py-1 text-[11px] text-muted-foreground">💡 {note}</p>}
     </div>
   );

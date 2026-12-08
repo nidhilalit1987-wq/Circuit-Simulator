@@ -131,7 +131,7 @@ function Chip({ part }: { part: Part }) {
   const minY = Math.min(...ps.map((p) => p.y), part.a.y) * S;
   const maxY = Math.max(...ps.map((p) => p.y), part.a.y) * S;
   const top = minY - 10, height = Math.max(48, maxY - minY + 20);
-  const label = part.kind === "ledmatrix" ? "8×8" : part.kind === "sevenseg" ? "8." : part.kind === "fourteenseg" ? "14S" : part.kind === "bargraph" ? "▂▄▆█" : part.kind === "rgbled" ? "RGB" : KINDS[part.kind].short ?? KINDS[part.kind].name.replace(" Gate", "").replace(" Display", "");
+  const label = part.text && (part.kind === "dip7400" || part.kind === "dip4000") ? part.text : part.kind === "ledmatrix" ? "8×8" : part.kind === "sevenseg" ? "8." : part.kind === "fourteenseg" ? "14S" : part.kind === "bargraph" ? "▂▄▆█" : part.kind === "rgbled" ? "RGB" : KINDS[part.kind].short ?? KINDS[part.kind].name.replace(" Gate", "").replace(" Display", "");
   return (
     <g>
       <rect x={x - 1.4 * S} y={top} width={2.8 * S} height={height} rx={3} className="chip-body" />

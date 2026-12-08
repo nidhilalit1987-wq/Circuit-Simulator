@@ -44,7 +44,7 @@ export function parseValue(raw: string): number | null {
 
 export function validate(q: Quantity, v: number): string | null {
   if (!Number.isFinite(v)) return "Please type a number, e.g. 4.7k or 2.2e-6.";
-  if ((q === "resistance" || q === "capacitance" || q === "inductance" || q === "wavelength") && v <= 0)
+  if ((q === "resistance" || q === "capacitance" || q === "inductance" || q === "wavelength" || q === "temperature") && v <= 0)
     return "This must be greater than 0 — a real part can't have zero or negative value.";
   if (q === "gain" && v <= 1) return "Gain must be greater than 1.";
   if ((q === "power" || q === "frequency" || q === "charge") && v < 0) return "This can't be negative.";
